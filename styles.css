@@ -28,3 +28,40 @@ body:not(.homePage) form .buyBtn{width:100%}
 .shopContainer{padding-top:35px}
 .shopItem form{margin-top:18px}
 @media(max-width:700px){body:not(.homePage) .navBar{padding:17px 20px;align-items:flex-start;flex-direction:column}body:not(.homePage) nav{gap:12px 17px}body:not(.homePage) nav a{font-size:10px}.pageHeader{padding:75px 22px 32px}.beatsContainer,.kitsContainer,.mixingContainer,.shopContainer{width:calc(100% - 36px);padding-bottom:70px;grid-template-columns:1fr}.beatCard,.kitCard,.mixCard,.shopItem{padding:24px}.videoThumb{margin:-24px -24px 22px}}
+
+
+/* Homepage-inspired layouts for the inner pages */
+.innerHero{position:relative;overflow:hidden;padding:105px clamp(24px,9vw,140px) 78px;background:radial-gradient(ellipse at 78% 35%,rgba(115,31,177,.28),transparent 38%),linear-gradient(115deg,#08060d 35%,#150b20);border-bottom:1px solid var(--line)}
+.innerHero:after{content:'♛';position:absolute;right:10%;top:15px;color:rgba(177,105,255,.07);font-size:clamp(190px,28vw,360px);line-height:1;pointer-events:none}
+.innerHero>*{position:relative;z-index:1}
+.innerHero h1{max-width:950px;font:700 clamp(50px,8vw,104px)/.91 'Space Grotesk',sans-serif;letter-spacing:-.07em}
+.innerHero h1 em{font-style:normal;color:var(--purple)}
+.innerHero>p:not(.eyebrow){max-width:570px;margin-top:24px;color:#c3bacb;font-size:16px;line-height:1.8}
+.innerHeroMeta{display:flex;align-items:center;gap:14px;margin-top:35px;color:#a99bb6;font-size:9px;letter-spacing:.22em}
+.innerHeroMeta i{width:3px;height:3px;border-radius:50%;background:var(--purple)}
+.innerContent{padding:75px clamp(24px,9vw,140px) 100px}
+.innerContent .sectionHeading{margin-bottom:32px}
+.sectionNote{color:#95889f;font-size:9px;letter-spacing:.18em}
+.innerContent .kitsContainer,.innerContent .shopContainer{width:100%;padding:0;margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cardIndex{display:block;margin-bottom:25px;color:#b99ad6;font-size:9px;font-weight:700;letter-spacing:.2em}
+.cardBottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:25px}
+.cardBottom .price{margin:0}
+.freeTag{display:inline-block;margin-left:8px;padding:5px 7px;background:#321b45;color:#d9baff;font:700 9px 'DM Sans',sans-serif;letter-spacing:.1em;vertical-align:middle}
+.academyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),460px));gap:20px}
+.academyCard{overflow:hidden;border:1px solid rgba(193,140,255,.24);background:linear-gradient(145deg,#21132e,#0d0913);transition:transform .25s,border-color .25s}
+.academyCard:hover{transform:translateY(-6px);border-color:#b26aff99}
+.academyCard .videoThumb{min-height:220px;display:flex;flex-direction:column;gap:10px;margin:0;background:radial-gradient(circle at 50% 45%,#6a2994,#171020 70%)}
+.academyCard .videoThumb span{display:grid;place-items:center;width:54px;height:54px;border:1px solid #d9baff;border-radius:50%;font-size:20px}
+.academyCard .videoThumb small{font-size:9px;letter-spacing:.2em}
+.academyCardBody{padding:28px}
+.academyCardBody h3{font:600 25px/1.15 'Space Grotesk',sans-serif;margin-bottom:12px}
+.academyCardBody p,.mixingStatement p,.shopNotice{color:#bdb3c7;line-height:1.8;margin-bottom:20px}
+.mixingShowcase{display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:20px;align-items:stretch}
+.mixingShowcase .mixCard{max-width:none}
+.serviceIcon{display:grid;place-items:center;width:64px;height:64px;margin:10px 0 25px;border:1px solid #b36bff66;border-radius:50%;background:#9d4dff16;color:#d0a5ff;font-size:31px}
+.mixingStatement{display:flex;flex-direction:column;justify-content:center;min-height:300px;padding:45px;background:linear-gradient(145deg,#21132e,#0d0913);border:1px solid var(--line)}
+.largeQuote{color:#b36bff;font:100px/.6 Georgia,serif}
+.mixingStatement h3{margin:22px 0;font:700 clamp(34px,5vw,60px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.06em}
+.shopNotice{max-width:620px;margin:25px 0 0;font-size:12px}
+.innerPage .siteFooter{margin-top:0}
+@media(max-width:700px){.innerHero{padding:75px 22px 60px}.innerHero h1{font-size:clamp(48px,13vw,76px)}.innerContent{padding:60px 22px 75px}.innerContent .sectionHeading{align-items:flex-start}.sectionNote{display:none}.mixingShowcase{grid-template-columns:1fr}.mixingStatement{min-height:240px;padding:30px}.innerHeroMeta{flex-wrap:wrap}}
