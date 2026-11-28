@@ -63,21 +63,29 @@ alter table public.projects enable row level security;
 alter table public.project_files enable row level security;
 alter table public.project_messages enable row level security;
 
+-- SECURITY DEFINER avoids recursive profile-table RLS checks in admin policies.
+create or replace function public.is_studio_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid()) and role = 'admin'
+  );
+$;
+
 -- Customers can read their own profile. Admins can read all profiles.
 create policy "profile_read_self_or_admin" on public.profiles
 for select to authenticated
-using (id = (select auth.uid()) or exists (
-  select 1 from public.profiles p
-  where p.id = (select auth.uid()) and p.role = 'admin'
-));
+using (id = (select auth.uid()) or public.is_studio_admin());
 
 -- A customer can read and create only their own projects.
 create policy "project_read_owner_or_admin" on public.projects
 for select to authenticated
-using (customer_id = (select auth.uid()) or exists (
-  select 1 from public.profiles p
-  where p.id = (select auth.uid()) and p.role = 'admin'
-));
+using (customer_id = (select auth.uid()) or public.is_studio_admin());
 create policy "project_create_owner" on public.projects
 for insert to authenticated
 with check (customer_id = (select auth.uid()));
@@ -85,8 +93,8 @@ with check (customer_id = (select auth.uid()));
 -- Only admins may update project status or other order details.
 create policy "project_update_admin" on public.projects
 for update to authenticated
-using (exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin'))
-with check (exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin'));
+using (public.is_studio_admin())
+with check (public.is_studio_admin());
 
 create policy "file_read_project_owner_or_admin" on public.project_files
 for select to authenticated
@@ -108,7 +116,7 @@ with check (
 );
 create policy "file_delete_admin" on public.project_files
 for delete to authenticated
-using (exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin'));
+using (public.is_studio_admin());
 
 create policy "message_read_project_owner_or_admin" on public.project_messages
 for select to authenticated
