@@ -65,3 +65,26 @@ body:not(.homePage) form .buyBtn{width:100%}
 .shopNotice{max-width:620px;margin:25px 0 0;font-size:12px}
 .innerPage .siteFooter{margin-top:0}
 @media(max-width:700px){.innerHero{padding:75px 22px 60px}.innerHero h1{font-size:clamp(48px,13vw,76px)}.innerContent{padding:60px 22px 75px}.innerContent .sectionHeading{align-items:flex-start}.sectionNote{display:none}.mixingShowcase{grid-template-columns:1fr}.mixingStatement{min-height:240px;padding:30px}.innerHeroMeta{flex-wrap:wrap}}
+
+/* Lord ExDee shared atmosphere */
+.danceStage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.14;mix-blend-mode:screen}
+.dancer{position:absolute;bottom:0;width:clamp(70px,12vw,150px);height:clamp(180px,32vw,340px);transform-origin:50% 90%;filter:drop-shadow(0 0 15px #9d4dff);animation:bodyGroove 1s ease-in-out infinite alternate}
+.dancer:nth-child(1){left:4%;animation-duration:.78s}.dancer:nth-child(2){left:44%;animation-duration:1.12s}.dancer:nth-child(3){right:4%;animation-duration:.9s}
+.dancer i{position:absolute;display:block;background:linear-gradient(140deg,#251333,#9d4dff);border-radius:18px}
+.dancer .head{width:21%;aspect-ratio:1;left:39%;top:3%;border-radius:50%;background:#bd8ae9}
+.dancer .body{width:40%;height:35%;left:30%;top:24%;border-radius:30%}
+.dancer .arm{width:12%;height:34%;left:20%;top:27%;transform-origin:50% 5%;animation:armGroove .6s ease-in-out infinite alternate}
+.dancer .arm.r{left:68%;animation-delay:-.3s}
+.dancer .leg{width:15%;height:42%;left:34%;top:56%;transform-origin:50% 5%;animation:legGroove .72s ease-in-out infinite alternate}
+.dancer .leg.r{left:53%;animation-delay:-.36s}
+@keyframes bodyGroove{to{transform:translateY(-12px) rotate(5deg)}}
+@keyframes armGroove{to{transform:rotate(65deg)}}
+@keyframes legGroove{to{transform:rotate(25deg)}}
+.siteMusic{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:9px;align-items:center;background:#110b1bea;border:1px solid #9d4dff;padding:9px 12px;border-radius:30px;color:#fff;font:12px Arial}
+.siteMusic button{border:0;border-radius:50%;width:32px;height:32px;background:#8e42d5;color:white;font-weight:bold;cursor:pointer}
+.siteMusic small{color:#d8c4ed;letter-spacing:.06em}
+body>*:not(.danceStage):not(.siteMusic){position:relative;z-index:1}
+.licenseOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.licenseOption{padding:12px;border:1px solid #8f4acb;border-radius:9px;background:#120b1ddd;text-align:left}
+.licenseOption strong{font-size:11px;color:#d9b7ff}.licenseOption b{display:block;font-size:22px;margin:7px 0;color:#fff}.licenseOption p{font-size:11px;color:#c5b5d0;line-height:1.45}
+@media(max-width:640px){.danceStage{opacity:.08}.licenseOptions{grid-template-columns:1fr}.siteMusic{right:8px;bottom:8px}}
