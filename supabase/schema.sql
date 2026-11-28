@@ -101,9 +101,7 @@ for select to authenticated
 using (exists (
   select 1 from public.projects pr
   where pr.id = project_id and (
-    pr.customer_id = (select auth.uid()) or exists (
-      select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin'
-    )
+    pr.customer_id = (select auth.uid()) or public.is_studio_admin()
   )
 ));
 create policy "file_add_to_own_project" on public.project_files
@@ -123,9 +121,7 @@ for select to authenticated
 using (exists (
   select 1 from public.projects pr
   where pr.id = project_id and (
-    pr.customer_id = (select auth.uid()) or exists (
-      select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin'
-    )
+    pr.customer_id = (select auth.uid()) or public.is_studio_admin()
   )
 ));
 create policy "message_send_as_project_owner_or_admin" on public.project_messages
