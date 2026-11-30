@@ -18,7 +18,9 @@
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const URL='https://yisczmlkgxbetigmasne.supabase.co',KEY='sb_publishable_eqXbVW4GPFLt2SgEEjEiGA_B1baOaY_';
-const sb=createClient(URL,KEY),$=id=>document.getElementById(id);\nconst sandboxMode=new URLSearchParams(location.search).get('sandbox')==='1';\nif(sandboxMode){$('sandboxBanner').classList.remove('hidden');$('buyNow').textContent='TEST: Pay $50 with PayPal Sandbox';}
+const sb=createClient(URL,KEY),$=id=>document.getElementById(id);
+const sandboxMode=new URLSearchParams(location.search).get('sandbox')==='1';
+if(sandboxMode){$('sandboxBanner').classList.remove('hidden');$('buyNow').textContent='TEST: Pay $50 with PayPal Sandbox';}
 let mode='login',user=null,orders=[],admin=false;
 const hide=id=>$(id).classList.add('hidden'),show=id=>$(id).classList.remove('hidden');
 function msg(id,t,err=false){$(id).textContent=t;show(id);$(id).style.borderLeftColor=err?'#ef4444':'#a855f7'}
