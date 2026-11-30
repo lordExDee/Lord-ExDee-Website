@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lordexdee.github.io/Lord-ExDee-Website/sitemap.xml
