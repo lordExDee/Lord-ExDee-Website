@@ -1,4 +1,5 @@
 (()=>{'use strict';
+if(!document.querySelector('link[href="marketplace-pages.css"]')){const themeCss=document.createElement('link');themeCss.rel='stylesheet';themeCss.href='marketplace-pages.css';document.head.appendChild(themeCss)}
 const KEY='lordexdee_user_theme_v1';
 const defaults={preset:'midnight',bg:'#09060f',panel:'#140d1d',panel2:'#1d1229',line:'#39254a',accent:'#a855f7',accent2:'#d8a5ff',text:'#f8f4ff',muted:'#b3a5bf',font:'DM Sans',density:'comfortable',shape:'standard'};
 const presets={
