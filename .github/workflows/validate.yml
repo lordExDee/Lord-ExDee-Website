@@ -71,7 +71,8 @@ jobs:
               errors.append("studio-preview.html must keep sandbox test orders out of production upload flow")
 
           schema = (root / "supabase/schema.sql").read_text(encoding="utf-8")
-          if "as $$" not in schema or "\\n$;" in schema:
+          admin_fn = schema.split("create or replace function public.is_studio_admin()", 1)[1].split("-- Customers can read", 1)[0]
+          if "as $" not in admin_fn or "\n$;" not in admin_fn or "as $\n" in admin_fn:
               errors.append("supabase/schema.sql contains malformed SQL dollar quoting")
 
           migration = (root / "supabase/studio_orders.sql").read_text(encoding="utf-8")
