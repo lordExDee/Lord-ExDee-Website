@@ -76,6 +76,8 @@ jobs:
               errors.append("supabase/schema.sql contains malformed SQL dollar quoting")
 
           migration = (root / "supabase/studio_orders.sql").read_text(encoding="utf-8")
+          if chr(92) + "n" in migration:
+              errors.append("studio_orders.sql contains escaped newline text instead of real line breaks")
           for required in ("'pending'", "'failed'", "paypal_capture_id", "paid_at", "is_sandbox", "enable row level security"):
               if required not in migration:
                   errors.append(f"studio_orders.sql missing required compatibility/security item: {required}")
