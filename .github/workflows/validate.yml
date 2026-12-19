@@ -1,0 +1,89 @@
+name: Validate Lord ExDee site
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML and local page links
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, sys
+
+          root = Path(".")
+          errors = []
+
+          class CheckHTML(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("href", "src"):
+                      value = attrs.get(key, "")
+                      if value:
+                          self.links.append(value)
+
+          pages = list(root.glob("*.html"))
+          for page in pages:
+              parser = CheckHTML()
+              source = page.read_text(encoding="utf-8")
+              try:
+                  parser.feed(source)
+                  parser.close()
+              except Exception as exc:
+                  errors.append(f"{page}: HTML parse error: {exc}")
+              for link in parser.links:
+                  if link.startswith(("#", "http://", "https://", "mailto:", "tel:", "data:")):
+                      continue
+                  target = link.split("#", 1)[0].split("?", 1)[0]
+                  if target and target.endswith(".html") and not (page.parent / target).exists():
+                      errors.append(f"{page}: missing local page link: {link}")
+
+          shop = (root / "shop.html").read_text(encoding="utf-8")
+          if "your-email@example.com" in shop or "paypal.com/cgi-bin/webscr" in shop:
+              errors.append("shop.html still contains a placeholder/direct PayPal checkout")
+
+          for page in pages:
+              source = page.read_text(encoding="utf-8")
+              if 'src="script.js"' in source:
+                  errors.append(f"{page} still references removed script.js")
+
+          beats = (root / "beats.html").read_text(encoding="utf-8")
+          if "beats/beat1.mp3" in beats or "beats/beat2.mp3" in beats:
+              errors.append("beats.html still references missing demo audio files")
+
+          studio = (root / "studio-preview.html").read_text(encoding="utf-8")
+          if "@supabase/supabase-js@2.95.0" not in studio:
+              errors.append("studio-preview.html Supabase JS dependency is not pinned")
+          if "SANDBOX TEST" not in studio or "startsWith('SANDBOX TEST')" not in studio:
+              errors.append("studio-preview.html must keep sandbox test orders out of production upload flow")
+
+          schema = (root / "supabase/schema.sql").read_text(encoding="utf-8")
+          admin_fn = schema.split("create or replace function public.is_studio_admin()", 1)[1].split("-- Customers can read", 1)[0]
+          if "as " + "$" * 2 not in admin_fn or "\n" + "$" * 2 + ";" not in admin_fn or "as $" + "\n" in admin_fn:
+              errors.append("supabase/schema.sql contains malformed SQL dollar quoting")
+
+          migration = (root / "supabase/studio_orders.sql").read_text(encoding="utf-8")
+          if chr(92) + "n" in migration:
+              errors.append("studio_orders.sql contains escaped newline text instead of real line breaks")
+          for required in ("'pending'", "'failed'", "paypal_capture_id", "paid_at", "is_sandbox", "enable row level security"):
+              if required not in migration:
+                  errors.append(f"studio_orders.sql missing required compatibility/security item: {required}")
+
+          if errors:
+              print("\\n".join("ERROR: " + e for e in errors))
+              sys.exit(1)
+          print(f"PASS: checked {len(pages)} HTML pages and Studio/payment static safeguards.")
+          PY

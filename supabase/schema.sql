@@ -70,13 +70,12 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.profiles
     where id = (select auth.uid()) and role = 'admin'
   );
-$;
-
+$$;
 -- Customers can read their own profile. Admins can read all profiles.
 create policy "profile_read_self_or_admin" on public.profiles
 for select to authenticated
@@ -88,7 +87,7 @@ for select to authenticated
 using (customer_id = (select auth.uid()) or public.is_studio_admin());
 create policy "project_create_owner" on public.projects
 for insert to authenticated
-with check (customer_id = (select auth.uid()));
+with check (customer_id = (select auth.uid()) and status = 'received');
 
 -- Only admins may update project status or other order details.
 create policy "project_update_admin" on public.projects
