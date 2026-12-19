@@ -136,7 +136,10 @@ create trigger studio_orders_guard before update on public.studio_orders
 for each row execute function public.studio_orders_guard();
 
 revoke execute on function public.is_studio_admin() from public, anon;
-grant execute on function public.is_studio_admin() to authenticated;\n\ngrant select, update on public.studio_orders to authenticated;\ngrant select, insert, delete on public.studio_order_files to authenticated;
+grant execute on function public.is_studio_admin() to authenticated;
+
+grant select, update on public.studio_orders to authenticated;
+grant select, insert, delete on public.studio_order_files to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('studio-audio','studio-audio',false,52428800,
