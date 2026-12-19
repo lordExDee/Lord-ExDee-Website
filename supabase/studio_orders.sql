@@ -79,7 +79,7 @@ begin
         uploaded_by = (select auth.uid()) and file_kind in ('customer_audio','reference')
         and exists (select 1 from public.studio_orders o
           where o.id = order_id and o.customer_id = (select auth.uid())
-          and o.status in ('paid','in_progress','revision_requested') and not o.is_sandbox)
+          and o.status in ('paid','in_progress','revision_requested') and not o.is_sandbox and o.service_name not like 'SANDBOX TEST%')
       );
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='studio_order_files' and policyname='ofile_admin_delivery') then
@@ -136,7 +136,7 @@ create trigger studio_orders_guard before update on public.studio_orders
 for each row execute function public.studio_orders_guard();
 
 revoke execute on function public.is_studio_admin() from public, anon;
-grant execute on function public.is_studio_admin() to authenticated;
+grant execute on function public.is_studio_admin() to authenticated;\n\ngrant select, update on public.studio_orders to authenticated;\ngrant select, insert, delete on public.studio_order_files to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('studio-audio','studio-audio',false,52428800,
@@ -151,7 +151,7 @@ begin
         and (storage.foldername(name))[2]=(select auth.uid())::text
         and exists (select 1 from public.studio_orders o
           where o.id::text=(storage.foldername(name))[3] and o.customer_id=(select auth.uid())
-          and o.status in ('paid','in_progress','revision_requested') and not o.is_sandbox));
+          and o.status in ('paid','in_progress','revision_requested') and not o.is_sandbox and o.service_name not like 'SANDBOX TEST%'));
   end if;
   if not exists (select 1 from pg_policies where schemaname='storage' and tablename='objects' and policyname='studio_audio_admin_upload') then
     create policy studio_audio_admin_upload on storage.objects for insert to authenticated
