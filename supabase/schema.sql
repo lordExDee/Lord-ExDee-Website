@@ -88,7 +88,7 @@ for select to authenticated
 using (customer_id = (select auth.uid()) or public.is_studio_admin());
 create policy "project_create_owner" on public.projects
 for insert to authenticated
-with check (customer_id = (select auth.uid()));
+with check (customer_id = (select auth.uid()) and status = 'received');
 
 -- Only admins may update project status or other order details.
 create policy "project_update_admin" on public.projects
