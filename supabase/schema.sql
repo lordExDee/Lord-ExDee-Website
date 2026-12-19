@@ -76,7 +76,6 @@ as $
     where id = (select auth.uid()) and role = 'admin'
   );
 $;
-
 -- Customers can read their own profile. Admins can read all profiles.
 create policy "profile_read_self_or_admin" on public.profiles
 for select to authenticated
