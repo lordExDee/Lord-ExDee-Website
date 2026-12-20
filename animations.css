@@ -1,0 +1,31 @@
+/* Lord ExDee motion system: lightweight, responsive and reduced-motion aware. */
+:root{--lx-motion-purple:rgba(157,77,255,.22)}
+html{scroll-behavior:smooth}
+body{isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:radial-gradient(circle at 12% 18%,rgba(157,77,255,.12),transparent 25%),radial-gradient(circle at 88% 76%,rgba(105,35,170,.11),transparent 28%);animation:lxAtmosphere 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;background:linear-gradient(110deg,#08060d,#21102f);transition:opacity .22s ease}
+body.lx-page-exit:after{opacity:.9}
+.lx-motion-ready .lx-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.lx-motion-ready .lx-reveal.lx-visible{opacity:1;transform:translateY(0)}
+.lx-motion-ready .lx-reveal[data-lx-delay="1"]{transition-delay:.08s}
+.lx-motion-ready .lx-reveal[data-lx-delay="2"]{transition-delay:.16s}
+.lx-motion-ready .lx-reveal[data-lx-delay="3"]{transition-delay:.24s}
+.navBar,.mp-nav{animation:lxNavEnter .65s ease both}
+.logo,.mp-brand{transition:filter .25s ease,transform .25s ease}
+.logo:hover,.mp-brand:hover{filter:drop-shadow(0 0 12px rgba(183,112,255,.65));transform:translateY(-1px)}
+nav a,.mp-links a{position:relative;transition:color .2s ease}
+nav a:after,.mp-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:#b36bff;transition:right .25s ease}
+nav a:hover:after,.navBar nav a.active:after,.mp-links a:hover:after,.mp-links a.active:after{right:0}
+.btn,.btn2,.buyBtn,.mp-cta{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.btn:hover,.buyBtn:hover,.mp-cta:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(157,77,255,.32);filter:brightness(1.08)}
+.featureCard,.beatCard,.kitCard,.mixCard,.shopItem,.mp-card,.academyCard{will-change:transform;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+.featureCard:hover,.beatCard:hover,.kitCard:hover,.mixCard:hover,.shopItem:hover,.mp-card:hover,.academyCard:hover{box-shadow:0 20px 55px rgba(104,35,158,.18)}
+.portraitFrame,.producerSymbol{animation:lxFloat 7s ease-in-out infinite}
+.visualGlow{animation:lxGlow 5s ease-in-out infinite alternate}
+.heroIndex{animation:lxPulse 3s ease-in-out infinite}
+@keyframes lxAtmosphere{from{transform:scale(1);opacity:.35}to{transform:scale(1.08);opacity:.7}}
+@keyframes lxNavEnter{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes lxGlow{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes lxPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.lx-motion-ready .lx-reveal{opacity:1;transform:none}}
