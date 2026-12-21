@@ -46,7 +46,7 @@ const distance=Math.abs(center-vh*.5);
 const scatter=reduced?0:Math.max(0,Math.min(1,(distance-vh*.08)/(vh*.78)));
 stage.style.setProperty("--scatter",scatter.toFixed(3));
 const modelEl=stage.querySelector(".lx-model");
-if(modelEl&&!reduced){const tilt=((center-vh*.5)/vh)*8;modelEl.style.transform="rotateX("+( -8+tilt).toFixed(2)+"deg) rotateY("+(-17-tilt*.7).toFixed(2)+"deg)"} 
+if(modelEl&&!reduced){const tilt=((center-vh*.5)/vh)*8;modelEl.style.transform=(window.matchMedia&&window.matchMedia("(max-width:720px)").matches?"scale(.83) ":"")+"rotateX("+( -8+tilt).toFixed(2)+"deg) rotateY("+(-17-tilt*.7).toFixed(2)+"deg)"} 
 });
 ticking=false;
 }
