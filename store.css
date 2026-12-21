@@ -1,0 +1,68 @@
+/* Store layout: phone menu, compact beat rows, cover art, kit cards, home card icons. */
+:root{--lx-accent:#b36bff;--lx-line:rgba(193,140,255,.24)}
+
+/* ---------- Phone menu ---------- */
+.navToggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--lx-line);border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+.navToggle span,.navToggle span::before,.navToggle span::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;content:'';transition:.2s}
+.navToggle span{position:relative}.navToggle span::before{position:absolute;top:-6px}.navToggle span::after{position:absolute;top:6px}
+.navOpen .navToggle span{background:transparent}.navOpen .navToggle span::before{top:0;transform:rotate(45deg)}.navOpen .navToggle span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:900px){
+  body:not(.zz) .navBar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 20px;min-height:64px;gap:0}
+  .navToggle{display:inline-flex}
+  body:not(.zz) .navBar nav{display:none;width:100%;flex-direction:column;gap:0;padding:10px 0 6px}
+  body:not(.zz) .navBar.navOpen nav{display:flex}
+  body:not(.zz) .navBar nav a{font-size:14px;letter-spacing:.06em;padding:14px 4px;border-top:1px solid var(--line)}
+  body:not(.zz) .navBar nav a.loginBtn{margin-top:8px;text-align:center;border:1px solid var(--lx-line)}
+}
+
+/* ---------- Floating Customize button: small round icon on phones ---------- */
+@media(max-width:700px){
+  #lxThemeLauncher{font-size:0!important;width:44px;height:44px;padding:0!important;display:grid;place-items:center;opacity:.8;right:12px!important;bottom:12px!important}
+  #lxThemeLauncher::before{content:'✦';font-size:18px}
+}
+
+/* ---------- Beat rows ---------- */
+.beatList{display:flex!important;flex-direction:column;gap:12px;max-width:920px;padding-bottom:90px}
+.beatRow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:12px 16px 12px 12px;border:1px solid var(--lx-line);border-radius:10px;background:linear-gradient(145deg,rgba(39,23,55,.94),rgba(13,9,19,.98));transition:border-color .2s}
+.beatRow:hover{border-color:rgba(193,140,255,.6)}
+.beatCover{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#4a2370,#150b20);background-size:cover;background-position:center;display:grid;place-items:center;flex:none}
+.beatCover::before{content:'♛';position:absolute;color:rgba(216,180,254,.35);font-size:34px}
+.beatCover.hasImg::before{display:none}
+.playBtn{position:relative;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,6,16,.72);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35)}
+.playBtn:disabled{opacity:.35;cursor:not-allowed}
+.playBtn span{width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.playBtn.playing span{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.beatInfo{min-width:0}
+.beatInfo h3{font:600 20px/1.2 'Space Grotesk',sans-serif;margin:0 0 6px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.beatMeta{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.beatMeta span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:#2a1a3b;color:#e2cdf7}
+.beatNote{margin:6px 0 0;font-size:12px;color:#a99bb7}
+.beatBuy{display:flex;align-items:center;gap:14px}
+.beatBuy .price{margin:0;white-space:nowrap}
+.beatBuy small{display:block;font-size:10px;letter-spacing:.12em;color:#a99bb7}
+.beatLic{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding-top:6px}
+.beatLic[hidden]{display:none}
+.beatLic .licenseOption{padding:14px;border:1px solid var(--lx-line);border-radius:8px;background:rgba(255,255,255,.03)}
+.beatLic .licenseOption p{font-size:12px;margin:4px 0 0;color:#bdb3c7}
+.beatLic .licenseOption b{display:block;font-size:22px;color:#fff;margin-top:4px}
+.beatLic .licNote{grid-column:1/-1;font-size:11px;color:#c5b5d0;margin:0}
+@media(max-width:700px){
+  .beatRow{grid-template-columns:auto 1fr;padding:10px}
+  .beatCover{width:72px;height:72px}
+  .beatBuy{grid-column:1/-1;justify-content:space-between;padding-top:4px}
+  .beatBuy .buyBtn{flex:1;max-width:60%}
+  .beatLic{grid-template-columns:1fr}
+}
+
+/* ---------- Kit cards with cover ---------- */
+.kitCover{aspect-ratio:1/1;border-radius:8px;margin:12px 0 4px;background:radial-gradient(circle at 50% 35%,#4a2370,#150b20);background-size:cover;background-position:center;display:grid;place-items:center;color:rgba(216,180,254,.35);font-size:56px}
+.kitCover.hasImg{font-size:0}
+
+/* ---------- Home feature cards: icons ---------- */
+.featureIcon{position:absolute;top:56px;left:24px;width:84px;height:84px;color:#c18cff;opacity:.95}
+.featureIcon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.featureCard:hover .featureIcon{color:#e2cdf7}
+@media(max-width:700px){.featureCard{min-height:260px}}
+
+/* Hero caption was sitting outside the frame on the left */
+.visualCaption{left:0!important;right:auto;bottom:-36px!important;text-align:left}
