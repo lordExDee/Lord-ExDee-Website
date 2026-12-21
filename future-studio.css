@@ -66,3 +66,65 @@ body>.lx-world~*{position:relative;z-index:1}
 .lx-world{z-index:0!important;pointer-events:none!important}
 body>.lx-world~*{position:relative;z-index:1}
 .lx-object,.lx-phone{pointer-events:none}
+
+
+/* IMMERSIVE INSTRUMENT SEQUENCES — each scene is part of the page, not wallpaper */
+.lx-world,.lx-object,.lx-phone,.lx-grid,.lx-scan,.lx-note,.lx-particle{display:none!important}
+.lx-experience-stage{--scatter:0;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.9fr);align-items:center;gap:clamp(20px,5vw,70px);min-height:clamp(330px,44vw,520px);margin:clamp(30px,5vw,72px) 0;padding:clamp(24px,5vw,58px);overflow:hidden;border:1px solid #8e48c65c;border-radius:22px;background:radial-gradient(ellipse at 70% 48%,#7429a944,transparent 42%),linear-gradient(130deg,#0d0815,#1a0d27 58%,#09060f);box-shadow:inset 0 1px #ffffff12,0 30px 90px #0008,0 0 55px #8e36d31c;transform-style:preserve-3d}
+.lx-experience-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#d7a4ff0c 48%,transparent 70%),repeating-linear-gradient(0deg,transparent 0 43px,#b56cff0a 44px),repeating-linear-gradient(90deg,transparent 0 43px,#b56cff0a 44px);mask-image:linear-gradient(90deg,#000,transparent 95%);pointer-events:none}
+.lx-stage-copy{position:relative;z-index:2;max-width:390px}
+.lx-stage-kicker{display:flex;align-items:center;gap:10px;color:#d4a7ff;font:700 10px 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.lx-stage-kicker:before{content:"";width:25px;height:1px;background:#c28aff;box-shadow:0 0 12px #bd78ff}
+.lx-stage-copy h3{margin:18px 0 12px;color:#fff;font:700 clamp(25px,4vw,48px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.055em}
+.lx-stage-copy p{max-width:340px;color:#c9b9d5;font:400 14px/1.7 'DM Sans',sans-serif}
+.lx-stage-index{display:inline-flex;margin-top:24px;padding:8px 12px;border:1px solid #bd82ff55;border-radius:99px;color:#d9b8ff;font:700 9px 'DM Sans',sans-serif;letter-spacing:.18em}
+.lx-stage-viewport{position:relative;z-index:1;display:grid;place-items:center;min-height:270px;perspective:1100px;transform-style:preserve-3d}
+.lx-stage-viewport:after{content:"";position:absolute;bottom:5%;width:78%;height:28px;border-radius:50%;background:#a64dff35;filter:blur(24px);transform:rotateX(70deg);box-shadow:0 0 55px #8e36d355}
+.lx-model{position:relative;width:min(100%,390px);height:300px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-17deg);filter:drop-shadow(0 26px 26px #0009);transition:filter .3s}
+.lx-part{position:absolute;transform-style:preserve-3d;transition:transform .12s linear;transform:translate3d(calc(var(--dx,0px)*var(--scatter)),calc(var(--dy,0px)*var(--scatter)),calc(var(--dz,0px)*var(--scatter))) rotateX(calc(var(--rx,0deg)*var(--scatter))) rotateY(calc(var(--ry,0deg)*var(--scatter))) rotateZ(calc(var(--rz,0deg)*var(--scatter)));will-change:transform}
+.lx-model:before{content:"";position:absolute;left:8%;right:8%;bottom:7%;height:16px;border-radius:50%;background:#9d4dff55;filter:blur(18px);transform:rotateX(70deg) translateZ(-55px)}
+/* electric guitar */
+.lx-guitar{width:330px;height:290px}
+.lx-guitar .g-body{width:150px;height:172px;left:85px;top:93px;border-radius:48% 48% 43% 43%;background:linear-gradient(135deg,#d9b3ff 0%,#8d35c5 22%,#321046 57%,#110918 100%);border:4px solid #d6a5ff;box-shadow:inset -13px -12px 24px #08030e,inset 8px 8px 18px #f2dfff77,0 12px 24px #0009;--dx:-55px;--dy:48px;--dz:65px;--rx:38deg;--ry:-22deg;--rz:-24deg}
+.lx-guitar .g-neck{width:34px;height:190px;left:143px;top:4px;border-radius:8px;background:linear-gradient(90deg,#27122f,#a16a49 30%,#e0b68a 50%,#4a2345);box-shadow:inset 0 0 0 3px #d5a77c,0 8px 16px #0009;transform:rotate(13deg) translateZ(12px);--dx:70px;--dy:-70px;--dz:-25px;--rx:-32deg;--ry:40deg;--rz:18deg}
+.lx-guitar .g-fret{left:151px;top:15px;width:2px;height:165px;background:repeating-linear-gradient(0deg,#ead8bf 0 2px,transparent 2px 18px);transform:rotate(13deg) translateZ(18px);--dx:85px;--dy:-40px;--dz:30px;--rz:28deg}
+.lx-guitar .g-hole{left:122px;top:139px;width:72px;height:72px;border:9px solid #d7b6ff;border-radius:50%;background:radial-gradient(circle,#08040d 0 54%,#5a277b 57% 72%,#d7aaff 74%);transform:translateZ(18px);--dx:-20px;--dy:60px;--dz:65px;--rx:65deg}
+.lx-guitar .g-strings{left:159px;top:13px;width:1px;height:224px;background:repeating-linear-gradient(90deg,#f6eaff 0 1px,transparent 1px 5px);transform:rotate(13deg) translateZ(22px);box-shadow:5px 0 #f6eaff,10px 0 #f6eaff,15px 0 #f6eaff;--dx:0px;--dy:-85px;--dz:90px;--rz:-20deg}
+/* drum kit */
+.lx-drums{width:350px;height:285px}
+.lx-drums .d-shell{left:91px;top:115px;width:165px;height:104px;border-radius:50%;background:linear-gradient(90deg,#170b21,#9b46d2 25%,#321044 75%,#09050d);border:4px solid #d7adff;box-shadow:inset 0 0 18px #000,0 18px 25px #0009;--dx:-75px;--dy:55px;--dz:45px;--rx:45deg;--ry:20deg}
+.lx-drums .d-head{left:91px;top:101px;width:165px;height:58px;border-radius:50%;background:radial-gradient(ellipse,#eee4f7 0 57%,#8f5aa9 59% 68%,#21102e 70%);border:5px solid #d7b2f3;transform:translateZ(34px);--dx:-65px;--dy:-50px;--dz:95px;--rx:-50deg}
+.lx-drums .d-snare{left:20px;top:160px;width:104px;height:70px;border-radius:50%;background:linear-gradient(90deg,#160b20,#b87bda,#251035);border:4px solid #e4caff;box-shadow:inset 0 0 12px #000;--dx:-100px;--dy:60px;--dz:-30px;--rz:-25deg}
+.lx-drums .d-cymbal{left:208px;top:43px;width:125px;height:20px;border-radius:50%;background:linear-gradient(90deg,#78501f,#ffe7a4,#a56a26);border:2px solid #f5d58b;box-shadow:0 0 18px #f2d28b55;transform:rotateX(68deg);--dx:110px;--dy:-65px;--dz:85px;--rx:60deg;--rz:35deg}
+.lx-drums .d-stand{left:269px;top:55px;width:4px;height:200px;background:linear-gradient(90deg,#49334f,#d7c6e8,#49334f);transform:rotate(4deg);--dx:120px;--dy:70px;--dz:-40px;--ry:45deg}
+.lx-drums .d-foot{left:240px;top:243px;width:68px;height:5px;background:#d7c6e8;transform:rotate(-25deg);--dx:140px;--dy:100px;--dz:30px}
+/* keyboard / synthesizer */
+.lx-keys{width:360px;height:250px}
+.lx-keys .k-base{left:22px;top:94px;width:315px;height:100px;border-radius:13px;background:linear-gradient(145deg,#4c2865,#110918 65%);border:3px solid #bd82ff;box-shadow:inset 0 0 25px #000,0 18px 25px #0009;transform:rotateX(12deg) rotateZ(-5deg);--dx:-30px;--dy:80px;--dz:40px;--rx:30deg;--rz:-18deg}
+.lx-keys .k-white{top:111px;width:22px;height:69px;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#a99ab3,#fff 30%,#d9cfe0);border:1px solid #65566e;box-shadow:0 5px 6px #0008;transform:translateZ(13px);--dy:65px;--dz:70px;--rx:28deg}
+.lx-keys .k-black{top:110px;width:13px;height:43px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#08060c,#51435d,#09060e);border:1px solid #8d78a1;transform:translateZ(19px);--dy:-55px;--dz:65px;--rx:-30deg}
+.lx-keys .k-panel{left:30px;top:44px;width:150px;height:35px;border-radius:7px;background:linear-gradient(90deg,#140a20,#8b39ba,#160a20);border:1px solid #bd82ff;transform:translateZ(15px);--dx:-70px;--dy:-65px;--dz:60px;--ry:-45deg}
+.lx-keys .k-knob{top:55px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#bb79ff 35%,#281039 75%);box-shadow:0 0 9px #a84cff;transform:translateZ(23px);--dx:45px;--dy:-70px;--dz:75px;--rz:90deg}
+/* studio microphone */
+.lx-mic{width:300px;height:300px}
+.lx-mic .m-capsule{left:121px;top:17px;width:62px;height:104px;border-radius:32px;background:linear-gradient(90deg,#20142b,#c7b5d5 24%,#4a315c 55%,#08050d);border:3px solid #e0c8f5;box-shadow:inset 0 0 14px #000,0 0 20px #a64cff55;transform:rotate(12deg) translateZ(30px);--dx:-85px;--dy:-85px;--dz:95px;--rx:45deg;--ry:-35deg}
+.lx-mic .m-grille{left:127px;top:23px;width:50px;height:43px;border-radius:26px;background:repeating-linear-gradient(0deg,#d8c8e5 0 2px,#493452 2px 4px);border:2px solid #f2e7ff;transform:rotate(12deg) translateZ(38px);--dx:-90px;--dy:-100px;--dz:110px;--rz:30deg}
+.lx-mic .m-body{left:139px;top:113px;width:27px;height:85px;border-radius:8px;background:linear-gradient(90deg,#100b17,#9d83b4,#24132e);border:2px solid #d6b3f4;transform:rotate(12deg);--dx:70px;--dy:40px;--dz:-40px;--ry:40deg}
+.lx-mic .m-arm{left:151px;top:188px;width:5px;height:90px;background:linear-gradient(90deg,#3b2b48,#dfd2ec,#36213f);transform:rotate(-7deg);--dx:65px;--dy:85px;--dz:-70px}
+.lx-mic .m-base{left:99px;top:264px;width:110px;height:14px;border-radius:50%;background:linear-gradient(90deg,#21142b,#d8c4e8,#271631);box-shadow:0 7px 15px #000;--dx:-25px;--dy:105px;--dz:35px;--rx:55deg}
+/* vinyl deck */
+.lx-vinyl-model{width:330px;height:270px}
+.lx-vinyl-model .v-deck{left:24px;top:72px;width:275px;height:165px;border-radius:15px;background:linear-gradient(145deg,#3b1e50,#100a18 65%);border:3px solid #b87aff;box-shadow:inset 0 0 22px #000,0 20px 26px #0009;transform:rotateX(14deg);--dx:-40px;--dy:65px;--dz:35px;--rx:30deg}
+.lx-vinyl-model .v-disc{left:54px;top:37px;width:155px;height:155px;border-radius:50%;background:repeating-radial-gradient(circle,#09070d 0 4px,#392146 5px 6px,#0b0810 7px 9px);border:5px solid #b17ad7;box-shadow:0 0 22px #9d4dff66;transform:translateZ(35px);--dx:-65px;--dy:-65px;--dz:110px;--rx:45deg;--rz:60deg}
+.lx-vinyl-model .v-label{left:111px;top:94px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#f1d8ff,#a34de4 55%,#321046);border:2px solid #fff;transform:translateZ(42px);--dx:30px;--dy:-60px;--dz:125px}
+.lx-vinyl-model .v-arm{left:230px;top:57px;width:5px;height:130px;border-radius:5px;background:linear-gradient(90deg,#49344f,#e8d9f6,#49344f);transform:rotate(22deg) translateZ(35px);--dx:100px;--dy:-80px;--dz:75px;--rz:65deg}
+.lx-vinyl-model .v-head{left:220px;top:45px;width:25px;height:24px;border-radius:5px;background:#d4b1f0;transform:translateZ(40px);--dx:130px;--dy:-100px;--dz:110px}
+/* headphones */
+.lx-head-model{width:300px;height:270px}
+.lx-head-model .h-band{left:62px;top:18px;width:175px;height:180px;border:17px solid transparent;border-top:17px solid #c18aff;border-radius:110px 110px 0 0;filter:drop-shadow(0 0 12px #a84cff);transform:rotateX(-12deg) translateZ(10px);--dx:-60px;--dy:-75px;--dz:65px;--ry:-45deg}
+.lx-head-model .h-cup{top:139px;width:72px;height:95px;border-radius:25px;background:linear-gradient(110deg,#130b1d,#a14bd3 35%,#29123b 75%);border:4px solid #d9b7ff;box-shadow:inset 0 0 18px #000,0 10px 16px #0009;transform:translateZ(30px);--dy:65px;--dz:80px;--rx:35deg}
+.lx-head-model .h-left{left:45px;--dx:-90px;--dy:50px;--rz:-35deg}.lx-head-model .h-right{left:190px;--dx:95px;--dy:50px;--rz:35deg}
+.lx-head-model .h-cushion{top:155px;width:55px;height:65px;border-radius:20px;background:linear-gradient(90deg,#08050d,#68417d,#120a1a);border:2px solid #f0dfff;transform:translateZ(47px);--dz:115px;--rx:-40deg}
+.lx-head-model .h-cushion.h-left{left:54px;--dx:-105px;--dy:80px}.lx-head-model .h-cushion.h-right{left:199px;--dx:110px;--dy:80px}
+@media(max-width:720px){.lx-experience-stage{grid-template-columns:1fr;min-height:0;padding:25px 20px;margin:28px 0}.lx-stage-viewport{min-height:245px;order:-1}.lx-model{transform:scale(.83) rotateX(-8deg) rotateY(-17deg);transform-origin:center}.lx-stage-copy h3{font-size:30px}.lx-guitar,.lx-drums,.lx-keys,.lx-mic,.lx-vinyl-model,.lx-head-model{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.lx-part{transition:none!important}.lx-experience-stage *{scroll-behavior:auto!important}}
