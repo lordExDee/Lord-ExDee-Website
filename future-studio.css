@@ -128,3 +128,10 @@ body>.lx-world~*{position:relative;z-index:1}
 .lx-head-model .h-cushion.h-left{left:54px;--dx:-105px;--dy:80px}.lx-head-model .h-cushion.h-right{left:199px;--dx:110px;--dy:80px}
 @media(max-width:720px){.lx-experience-stage{grid-template-columns:1fr;min-height:0;padding:25px 20px;margin:28px 0}.lx-stage-viewport{min-height:245px;order:-1}.lx-model{transform:scale(.83) rotateX(-8deg) rotateY(-17deg);transform-origin:center}.lx-stage-copy h3{font-size:30px}.lx-guitar,.lx-drums,.lx-keys,.lx-mic,.lx-vinyl-model,.lx-head-model{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.lx-part{transition:none!important}.lx-experience-stage *{scroll-behavior:auto!important}}
+
+/* Three.js canvas layer for real depth-based instrument assembly */
+.lx-stage-viewport{position:relative;min-height:320px}
+.lx-webgl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.lx-webgl-ready .lx-model{display:none}
+.lx-webgl-ready .lx-stage-viewport:after{z-index:0}
+@media(max-width:720px){.lx-stage-viewport{min-height:270px}.lx-webgl-canvas{max-height:300px}}
