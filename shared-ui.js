@@ -10,6 +10,14 @@
     document.head.appendChild(css);
   }
 
+  // Motion layer (scroll reveals, card tilt, 3D crown on the home page)
+  if (!document.querySelector('script[src="fx.js"]')) {
+    const fx = document.createElement('script');
+    fx.src = 'fx.js';
+    fx.defer = true;
+    document.head.appendChild(fx);
+  }
+
   // Phone menu button
   const bar = document.querySelector('.navBar');
   const nav = bar && bar.querySelector('nav');
