@@ -93,8 +93,19 @@ function instrument(type,x,y,z,scale){
  }
  return {root,pieces,type,origin:new THREE.Vector3(x,y,z),seed:Math.random()*10};
 }
-const layout=[["headphones",-4.1,1.1,-1,.95],["vinyl",3.9,1.35,-2,.95],["keyboard",0,-2.25,-2,.78],["mic",-4.2,-2.0,-3,.82],["drums",4.25,-2.0,-3,.8],["guitar",0,2.7,-5,.9]];
-
+const pageName=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+const roomLayouts={
+ "index.html":[["headphones",-4.1,1.35,-1,1.08],["vinyl",3.9,1.35,-2,.88],["keyboard",0,-2.25,-2,.72],["mic",-4.2,-2,-3,.72],["drums",4.25,-2,-3,.68],["guitar",0,2.7,-5,.72]],
+ "beats.html":[["vinyl",0,.45,-2,1.2],["headphones",-4.2,1.3,-2,.72],["guitar",4,1,-3,.95],["keyboard",0,-2.5,-4,.6]],
+ "drumkits.html":[["drums",0,.15,-2,1.15],["headphones",-4.1,1.2,-3,.7],["vinyl",4,1,-3,.72],["keyboard",0,-2.6,-4,.62]],
+ "presets.html":[["keyboard",0,.2,-2,1.12],["headphones",-4.1,1.2,-3,.72],["vinyl",4,1,-3,.7],["mic",0,-2.5,-4,.62]],
+ "tutorials.html":[["keyboard",-2,.15,-2,.92],["mic",3.3,.25,-3,.9],["guitar",0,-2.6,-4,.78],["headphones",-4,1.2,-4,.6]],
+ "mixing.html":[["mic",0,.3,-2,1.12],["keyboard",-3,-2,-3,.72],["headphones",3.2,-1.8,-3,.72],["vinyl",0,2.5,-5,.65]],
+ "marketplace.html":[["headphones",-4.1,1.2,-2,.82],["vinyl",3.9,1.35,-2,.85],["keyboard",0,-2.25,-2,.72],["mic",-4.2,-2,-3,.72],["drums",4.25,-2,-3,.72],["guitar",0,2.7,-5,.78]],
+ "producers.html":[["headphones",0,.6,-2,1.05],["mic",-3,-2,-3,.82],["keyboard",3,-2,-3,.78],["guitar",0,2.7,-5,.7]],
+ "creator-dashboard.html":[["keyboard",0,.2,-2,1.02],["drums",-3,-2,-3,.8],["mic",3,-2,-3,.8],["headphones",0,2.7,-5,.7]]
+};
+const layout=roomLayouts[pageName]||roomLayouts["marketplace.html"];
 layout.forEach(v=>rigs.push(instrument(...v)));
 /* Detailed CC0 GLB instruments are loaded over the fallback geometry. */
 const assetDefs=[
@@ -118,15 +129,25 @@ assetDefs.forEach(def=>{
  },undefined,error=>console.warn("CC0 studio model unavailable; keeping procedural fallback:",def.type,error));
 });
 
+/* Expanding sound-pressure rings from both nearfield monitors. */
+const waveRings=[];
+for(const sx of [-3.35,3.35]){
+ for(let i=0;i<3;i++){
+  const material=new THREE.MeshBasicMaterial({color:i===1?"#c18cff":"#8e45d4",transparent:true,opacity:.0,side:THREE.DoubleSide,depthWrite:false});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.012,8,64),material);
+  ring.position.set(sx,-1.58,-2.45);scene.add(ring);
+  waveRings.push({mesh:ring,material,phase:i*.9+(sx>0?1.4:0)});
+ }
+}
 const particles=new THREE.Group();scene.add(particles);for(let i=0;i<140;i++){const p=mesh(particles,new THREE.SphereGeometry(.012+Math.random()*.018,8,8),i%4?violet:silver,[(Math.random()-.5)*18,(Math.random()-.5)*11,-Math.random()*8]);p.userData={phase:Math.random()*6.28,speed:.25+Math.random()*.55};}
 const grid=new THREE.GridHelper(40,40,"#7034a0","#321747");grid.position.y=-4.1;grid.material.transparent=true;grid.material.opacity=.19;scene.add(grid);
 let scroll=0,targetScroll=0;addEventListener("scroll",()=>{targetScroll=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)},{passive:true});
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65))});
 const clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);if(document.hidden)return;const delta=clock.getDelta();const t=clock.elapsedTime;gltfMixers.forEach(m=>m.update(delta));scroll+=(targetScroll-scroll)*.035;camera.position.y=-scroll*2.2;camera.position.x=Math.sin(t*.09)*.22;camera.lookAt(0,camera.position.y,0);
- rigs.forEach((r,i)=>{const wave=Math.sin(t*.7+r.seed)*.5+.5;const orbit=t*(.12+i*.012)+r.seed;r.root.position.x=r.origin.x+Math.sin(orbit)*.22;r.root.position.y=r.origin.y+Math.sin(t*.48+r.seed)*.24;r.root.rotation.y=t*.16*(i%2?-1:1)+Math.sin(t*.22+i)*.12;r.root.rotation.x=Math.sin(t*.31+i)*.12;r.root.rotation.z=Math.cos(t*.25+i)*.07;
+ rigs.forEach((r,i)=>{const wave=Math.sin(t*.7+r.seed)*.5+.5;const orbit=t*(.12+i*.012)+r.seed;r.root.position.x=r.origin.x+Math.sin(orbit)*.22;r.root.position.y=r.origin.y+Math.sin(t*(r.type==="headphones"?.46:.48)+r.seed)*(r.type==="headphones"?.62:.24);r.root.rotation.y=t*.16*(i%2?-1:1)+Math.sin(t*.22+i)*.12;r.root.rotation.x=Math.sin(t*.31+i)*.12;r.root.rotation.z=Math.cos(t*.25+i)*.07;
  r.pieces.forEach((p,j)=>{const pulse=Math.max(0,Math.sin(t*.42+r.seed+j*.31))*.12;p.o.position.x=p.base.x+p.axis.x*pulse*2;p.o.position.y=p.base.y+p.axis.y*pulse*2+Math.sin(t*.9+p.phase)*.018;p.o.position.z=p.base.z+p.axis.z*pulse*2;p.o.rotation.x=p.rot.x+Math.sin(t*.6+p.phase)*.025;p.o.rotation.y=p.rot.y+Math.cos(t*.55+p.phase)*.035;});});
- particles.children.forEach(p=>{p.position.y+=Math.sin(t*p.userData.speed+p.userData.phase)*.0008;p.position.x+=Math.cos(t*.2+p.userData.phase)*.0005});
+ particles.children.forEach(p=>{p.position.y+=Math.sin(t*p.userData.speed+p.userData.phase)*.0008;p.position.x+=Math.cos(t*.2+p.userData.phase)*.0005});waveRings.forEach(w=>{const cycle=((t*.42+w.phase)%(Math.PI*2))/(Math.PI*2);const scale=.45+cycle*2.35;w.mesh.scale.setScalar(scale);w.material.opacity=Math.max(0,.22*(1-cycle));w.mesh.rotation.z=Math.sin(t*.3+w.phase)*.05;});
  grid.position.z=(t*.12)%1;renderer.render(scene,camera)}
 frame();
 }).catch(e=>console.warn("3D background failed to load",e));
