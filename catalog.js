@@ -1,6 +1,4 @@
-/* Lord ExDee catalogue: shows whatever is published in the products table.
-   Upload and publish from the Queen ExDee app and it appears here, no code changes.
-   If nothing is published yet (or the request fails) the page keeps its built-in listings. */
+/* Lord ExDee catalogue: displays only products published from the Creator Dashboard. */
 (() => {
   'use strict';
   const BASE = 'https://yisczmlkgxbetigmasne.supabase.co';
@@ -40,7 +38,10 @@
   fetch(url, { headers: { apikey: KEY } })
     .then(r => (r.ok ? r.json() : []))
     .then(rows => {
-      if (!Array.isArray(rows) || !rows.length) return;
+      if (!Array.isArray(rows) || !rows.length) {
+        box.innerHTML = '<div class="beatCard" style="grid-column:1/-1;text-align:center;padding:34px"><h3>THE VAULT IS LOADING.</h3><p>No products have been published in this category yet. Check back soon.</p></div>';
+        return;
+      }
       box.innerHTML = rows.map((p, i) => (box.dataset.catalog === 'beat' ? beatCard(p) : kitCard(p, i))).join('');
     })
     .catch(() => {});
