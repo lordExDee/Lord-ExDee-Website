@@ -4,13 +4,67 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(
 const canvas=document.createElement("canvas");canvas.id="lx-immersive-world";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2("#090510",.035);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,0,13);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:innerWidth>720,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:innerWidth>720,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.45));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 scene.add(new THREE.HemisphereLight("#e7d4ff","#12091e",2.0));
-const key=new THREE.DirectionalLight("#fff1ff",2.7);key.position.set(-4,7,8);scene.add(key);
+const key=new THREE.DirectionalLight("#fff1ff",2.7);key.position.set(-4,7,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
 const rim=new THREE.PointLight("#a53dff",85,30);rim.position.set(4,1,5);scene.add(rim);
 const fill=new THREE.PointLight("#6730a6",65,28);fill.position.set(-6,-3,1);scene.add(fill);
 const mat=(color,metalness=.7,roughness=.24)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
 const obs=mat("#130d1b",.48,.24),purple=mat("#7930a9",.78,.2),violet=mat("#c17cff",.72,.19),silver=mat("#c6c2d0",.9,.18),rubber=mat("#08070b",.05,.72),gold=mat("#c99a51",.82,.22),wood=mat("#69432f",.35,.32);
+
+/* Immersive studio architecture: all room elements sit behind the translucent page UI. */
+const room=new THREE.Group();scene.add(room);
+const wallMat=new THREE.MeshStandardMaterial({color:"#100b18",metalness:.28,roughness:.72});
+const panelMat=new THREE.MeshStandardMaterial({color:"#21112f",metalness:.18,roughness:.88});
+const floorMat=new THREE.MeshStandardMaterial({color:"#09070e",metalness:.58,roughness:.3});
+const floor=mesh(room,new THREE.PlaneGeometry(34,28),floorMat,[0,-4.25,-3.5],[-Math.PI/2,0,0]);floor.receiveShadow=true;
+mesh(room,new THREE.PlaneGeometry(34,16),wallMat,[0,3.8,-8.5]);
+mesh(room,new THREE.PlaneGeometry(16,16),wallMat,[-8.5,-.1,-.5],[0,Math.PI/2,0]);
+mesh(room,new THREE.PlaneGeometry(16,16),wallMat,[8.5,-.1,-.5],[0,-Math.PI/2,0]);
+/* Repeating acoustic diffuser blocks and bass-trap columns. */
+for(let row=0;row<3;row++)for(let col=0;col<11;col++){
+ const x=-6.6+col*1.32,y=1.55-row*1.25;
+ const depth=.12+((row+col)%3)*.07;
+ mesh(room,new THREE.BoxGeometry(.92,.86,depth),panelMat,[x,y,-8.28]);
+ mesh(room,new THREE.BoxGeometry(.72,.055,depth+.025),purple,[x,y-.35,-8.18]);
+}
+for(const x of [-7.8,7.8]){
+ mesh(room,new THREE.BoxGeometry(.48,6.6,.65),obs,[x,-.15,-7.95]);
+ for(let k=0;k<8;k++)mesh(room,new THREE.BoxGeometry(.5,.055,.68),purple,[x,-2.8+k*.78,-7.55]);
+}
+/* Producer desk, illuminated front edge and dual nearfield monitors. */
+mesh(room,new THREE.BoxGeometry(8.6,.22,1.65),obs,[0,-2.72,-2.5]);
+mesh(room,new THREE.BoxGeometry(8.2,.055,1.48),silver,[0,-2.58,-2.5]);
+mesh(room,new THREE.BoxGeometry(8.3,.07,.07),violet,[0,-2.86,-1.69]);
+for(const x of [-3.35,3.35]){
+ mesh(room,new THREE.BoxGeometry(.16,1.45,.18),silver,[x,-3.48,-2.5]);
+ const speaker=new THREE.Group();room.add(speaker);speaker.position.set(x,-1.82,-3.05);
+ mesh(speaker,new THREE.BoxGeometry(.92,1.48,.78),obs,[0,0,0]);
+ mesh(speaker,new THREE.CylinderGeometry(.29,.29,.12,48),rubber,[0,.22,.42],[Math.PI/2,0,0]);
+ mesh(speaker,new THREE.TorusGeometry(.3,.035,12,48),purple,[0,.22,.49],[Math.PI/2,0,0]);
+ mesh(speaker,new THREE.CylinderGeometry(.105,.105,.1,32),silver,[0,-.39,.42],[Math.PI/2,0,0]);
+ mesh(speaker,new THREE.TorusGeometry(.12,.018,10,32),violet,[0,-.39,.48],[Math.PI/2,0,0]);
+}
+/* Wide control surface and rack hardware along the rear wall. */
+mesh(room,new THREE.BoxGeometry(4.2,.16,.9),obs,[0,-1.9,-5.7]);
+for(let i=0;i<16;i++){
+ const x=-1.85+i*.245;
+ mesh(room,new THREE.CylinderGeometry(.055,.055,.07,20),i%4===0?violet:silver,[x,-1.78,-5.2]);
+}
+for(const x of [-5.7,5.7]){
+ mesh(room,new THREE.BoxGeometry(1.05,2.4,.62),obs,[x,-2.3,-6.8]);
+ for(let k=0;k<5;k++){
+  mesh(room,new THREE.BoxGeometry(.82,.025,.035),silver,[x,-1.55-k*.34,-6.45]);
+  for(let n=0;n<3;n++)mesh(room,new THREE.CylinderGeometry(.035,.035,.045,16),n===1?violet:purple,[x-.25+n*.25,-1.7-k*.34,-6.4]);
+ }
+}
+/* Ceiling rails and practical purple studio strip lights. */
+for(const x of [-6.5,0,6.5]){
+ mesh(room,new THREE.BoxGeometry(.055,.055,13),silver,[x,5.5,-2]);
+ const lamp=new THREE.PointLight("#a84cff",x===0?42:25,15);lamp.position.set(x,4.9,-2);scene.add(lamp);
+ mesh(room,new THREE.BoxGeometry(2.2,.055,.22),violet,[x,5.12,-2]);
+}
+
 const rigs=[];
 function mesh(g,geo,m,p,r=[0,0,0],s=[1,1,1]){const o=new THREE.Mesh(geo,m);o.position.set(...p);o.rotation.set(...r);o.scale.set(...s);o.castShadow=true;g.add(o);return o}
 function instrument(type,x,y,z,scale){
