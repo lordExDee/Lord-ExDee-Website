@@ -135,3 +135,14 @@ body>.lx-world~*{position:relative;z-index:1}
 .lx-webgl-ready .lx-model{display:none}
 .lx-webgl-ready .lx-stage-viewport:after{z-index:0}
 @media(max-width:720px){.lx-stage-viewport{min-height:270px}.lx-webgl-canvas{max-height:300px}}
+
+/* IMMERSIVE TRANSPARENT STUDIO: continuous 3D world behind the interface */
+html,body{background:transparent!important}
+body{position:relative;isolation:isolate}
+#lx-immersive-world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#160b25 0%,#08050f 72%);opacity:1}
+body>*:not(#lx-immersive-world):not(.lx-sound-control){position:relative;z-index:1}
+main,main section,.mp-shell,.mp-main,.mp-page,.siteHeader,.siteFooter,.mp-header,.mp-footer,.topbar,.dashboard-shell{background-color:transparent!important}
+.lx-experience-stage{display:none!important}
+header,nav,footer,.card,.beatCard,.productCard,.mp-card,.mp-panel,.dashboard-card,.panel,.modal,.form-card{background-color:rgba(12,7,20,.48)!important;backdrop-filter:blur(13px) saturate(125%);-webkit-backdrop-filter:blur(13px) saturate(125%);border-color:#b77bff35!important;box-shadow:0 16px 48px #0005,inset 0 1px #ffffff0b}
+h1,h2,h3,p,a,button,label{ text-shadow:0 1px 14px #08030d88}
+@media(max-width:720px){#lx-immersive-world{opacity:.82}header,nav,.card,.beatCard,.productCard,.mp-card,.mp-panel,.dashboard-card{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}}
