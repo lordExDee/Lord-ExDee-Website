@@ -103,7 +103,12 @@ const roomLayouts={
  "mixing.html":[["mic",0,.3,-2,1.12],["keyboard",-3,-2,-3,.72],["headphones",3.2,-1.8,-3,.72],["vinyl",0,2.5,-5,.65]],
  "marketplace.html":[["headphones",-4.1,1.2,-2,.82],["vinyl",3.9,1.35,-2,.85],["keyboard",0,-2.25,-2,.72],["mic",-4.2,-2,-3,.72],["drums",4.25,-2,-3,.72],["guitar",0,2.7,-5,.78]],
  "producers.html":[["headphones",0,.6,-2,1.05],["mic",-3,-2,-3,.82],["keyboard",3,-2,-3,.78],["guitar",0,2.7,-5,.7]],
- "creator-dashboard.html":[["keyboard",0,.2,-2,1.02],["drums",-3,-2,-3,.8],["mic",3,-2,-3,.8],["headphones",0,2.7,-5,.7]]
+ "creator-dashboard.html":[["keyboard",0,.2,-2,1.02],["drums",-3,-2,-3,.8],["mic",3,-2,-3,.8],["headphones",0,2.7,-5,.7]],
+ "artist-dashboard.html":[["keyboard",0,.2,-2,.98],["headphones",-3.5,1.1,-3,.8],["mic",3.3,-1.8,-3,.78],["guitar",0,2.7,-5,.68]],
+ "seller-dashboard.html":[["vinyl",0,.2,-2,.98],["headphones",-3.5,1.1,-3,.78],["keyboard",3.2,-1.8,-3,.72],["drums",0,2.7,-5,.68]],
+ "pricing.html":[["headphones",0,.6,-2,1.02],["vinyl",-3.5,-1.8,-3,.76],["mic",3.5,-1.8,-3,.76]],
+ "shop.html":[["vinyl",0,.4,-2,1.05],["guitar",-3.5,-1.8,-3,.78],["headphones",3.5,-1.8,-3,.76]],
+ "settings.html":[["headphones",0,.5,-2,.95],["keyboard",-3.4,-1.8,-3,.72],["mic",3.4,-1.8,-3,.72]]
 };
 const layout=roomLayouts[pageName]||roomLayouts["marketplace.html"];
 layout.forEach(v=>rigs.push(instrument(...v)));
@@ -145,7 +150,7 @@ let scroll=0,targetScroll=0;addEventListener("scroll",()=>{targetScroll=scrollY/
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65))});
 const clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);if(document.hidden)return;const delta=clock.getDelta();const t=clock.elapsedTime;gltfMixers.forEach(m=>m.update(delta));scroll+=(targetScroll-scroll)*.035;camera.position.y=-scroll*2.2;camera.position.x=Math.sin(t*.09)*.22;camera.lookAt(0,camera.position.y,0);
- rigs.forEach((r,i)=>{const wave=Math.sin(t*.7+r.seed)*.5+.5;const orbit=t*(.12+i*.012)+r.seed;r.root.position.x=r.origin.x+Math.sin(orbit)*.22;r.root.position.y=r.origin.y+Math.sin(t*(r.type==="headphones"?.46:.48)+r.seed)*(r.type==="headphones"?.62:.24);r.root.rotation.y=t*.16*(i%2?-1:1)+Math.sin(t*.22+i)*.12;r.root.rotation.x=Math.sin(t*.31+i)*.12;r.root.rotation.z=Math.cos(t*.25+i)*.07;
+ rigs.forEach((r,i)=>{const wave=Math.sin(t*.7+r.seed)*.5+.5;const orbit=t*(.12+i*.012)+r.seed;r.root.position.x=r.origin.x+Math.sin(orbit)*.22;r.root.position.y=r.origin.y+Math.sin(t*(r.type.includes("headphones")?.46:.48)+r.seed)*(r.type.includes("headphones")?.62:.24);r.root.rotation.y=t*.16*(i%2?-1:1)+Math.sin(t*.22+i)*.12;r.root.rotation.x=Math.sin(t*.31+i)*.12;r.root.rotation.z=Math.cos(t*.25+i)*.07;
  r.pieces.forEach((p,j)=>{const pulse=Math.max(0,Math.sin(t*.42+r.seed+j*.31))*.12;p.o.position.x=p.base.x+p.axis.x*pulse*2;p.o.position.y=p.base.y+p.axis.y*pulse*2+Math.sin(t*.9+p.phase)*.018;p.o.position.z=p.base.z+p.axis.z*pulse*2;p.o.rotation.x=p.rot.x+Math.sin(t*.6+p.phase)*.025;p.o.rotation.y=p.rot.y+Math.cos(t*.55+p.phase)*.035;});});
  particles.children.forEach(p=>{p.position.y+=Math.sin(t*p.userData.speed+p.userData.phase)*.0008;p.position.x+=Math.cos(t*.2+p.userData.phase)*.0005});waveRings.forEach(w=>{const cycle=((t*.42+w.phase)%(Math.PI*2))/(Math.PI*2);const scale=.45+cycle*2.35;w.mesh.scale.setScalar(scale);w.material.opacity=Math.max(0,.22*(1-cycle));w.mesh.rotation.z=Math.sin(t*.3+w.phase)*.05;});
  grid.position.z=(t*.12)%1;renderer.render(scene,camera)}
