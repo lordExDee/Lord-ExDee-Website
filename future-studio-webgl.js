@@ -1,6 +1,6 @@
 (()=>{ 
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-Promise.all([import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"),import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js")]).then(([THREE,GLTF])=>{const gltfLoader=new GLTF.GLTFLoader();const gltfMixers=[];
+Promise.all([import("https://esm.sh/three@0.170.0"),import("https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js")]).then(([THREE,GLTF])=>{const gltfLoader=new GLTF.GLTFLoader();const gltfMixers=[];
 const canvas=document.createElement("canvas");canvas.id="lx-immersive-world";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2("#090510",.035);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,0,13);
