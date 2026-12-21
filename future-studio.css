@@ -61,3 +61,8 @@ body>.lx-world~*{position:relative;z-index:1}
 .lx-reveal.lx-in-view{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 @media(max-width:700px){.lx-world{opacity:.82!important}.lx-headphones{left:-5%;top:13%;width:155px}.lx-vinyl{right:-5%;top:31%;width:125px}.lx-speaker{right:1%;bottom:9%;width:82px}.lx-phone{right:21%;bottom:5%;width:95px}.lx-object{opacity:.58!important}}
 @media(prefers-reduced-motion:reduce){.lx-reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+/* Keep the animated environment visible without covering page controls or text. */
+.lx-world{z-index:0!important;pointer-events:none!important}
+body>.lx-world~*{position:relative;z-index:1}
+.lx-object,.lx-phone{pointer-events:none}
