@@ -64,5 +64,5 @@ $('productForm').addEventListener('submit',async e=>{e.preventDefault();const bu
 sb.auth.onAuthStateChange((_event,session)=>{if(session&&$('auth').classList.contains('hidden')===false){enterWorkspace(session).catch(err=>notice('authMessage',err.message||'Could not open Studio.','error'));}});
 try{const {data}=await sb.auth.getSession();if(data.session)await enterWorkspace(data.session);}catch(err){notice('authMessage',err.message||'Could not restore your session.','error');}
 const bars=$('bars');for(let i=0;i<64;i++){const el=document.createElement('i');el.style.setProperty('--h',(18+Math.round(Math.abs(Math.sin(i*2.1)*70)))+'%');el.style.setProperty('--d',(i%13)*-.08+'s');bars.append(el);}let playing=true;$('toggle').onclick=()=>{playing=!playing;bars.querySelectorAll('i').forEach(x=>x.style.animationPlayState=playing?'running':'paused');$('toggle').textContent=playing?'Ⅱ':'▶';$('toggle').setAttribute('aria-label',playing?'Pause visualizer':'Play visualizer');};
-</script><script defer src="future-studio.js"></script>
+</script><script defer src="future-studio.js"></script><script defer src="future-studio-webgl.js"></script>
 </body></html>
