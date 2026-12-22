@@ -27,7 +27,8 @@ const VIDEO_MAP = {
   'signup.html':           V(32389),
   'pricing.html':          V(32389),
   'settings.html':          V(45566),
-  'login.html':            V(42802)
+  'login.html':            V(42802),
+  'sell.html':             V(32389)
 };
 const urls = VIDEO_MAP[page] || V(42802);
 
