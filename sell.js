@@ -11,12 +11,14 @@ async function render() {
   user = session?.user || null;
   $('auth').hidden = !!user; $('out').hidden = !user; $('apply').hidden = $('studio').hidden = true;
   if (!user) return;
-  const { data: me, error } = await sb.from('producers').select('display_name,status').eq('user_id', user.id).maybeSingle();
+  const { data: me, error } = await sb.from('producers').select('display_name,status,bio,payout_email').eq('user_id', user.id).maybeSingle();
   if (error) return say(error.message);
   if (!me) { $('apply').hidden = false; return; }
   if (me.status === 'pending') return say('Thanks, ' + me.display_name + '. Your application is waiting for Lord ExDee to approve it. Come back later and sign in.');
   if (me.status === 'suspended') return say('This producer account is suspended.');
   $('studio').hidden = false;
+  $('storeLink').href = 'store.html?p=' + user.id;
+  $('sname').value = me.display_name; $('bio').value = me.bio || ''; $('spay').value = me.payout_email || '';
   await mine();
 }
 
@@ -53,6 +55,12 @@ $('applyForm').onsubmit = async e => {
   const { error } = await sb.from('producers').insert({ display_name: $('pname').value.trim(), payout_email: $('payout').value.trim() });
   if (error) return say(error.message);
   say(''); render();
+};
+
+$('profile').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await sb.from('producers').update({ display_name: $('sname').value.trim(), bio: $('bio').value.trim() || null, payout_email: $('spay').value.trim() }).eq('user_id', user.id);
+  say(error ? error.message : 'Store saved.');
 };
 
 async function put(bucket, file, maxMB) {

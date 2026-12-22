@@ -83,3 +83,29 @@ create policy "producer_media_insert" on storage.objects for insert to authentic
 create policy "producer_media_read_own" on storage.objects for select to authenticated
   using (bucket_id in ('product-media','product-downloads')
     and (storage.foldername(name))[1] = 'producers' and (storage.foldername(name))[2] = (select auth.uid())::text);
+
+-- Producer stores (applied as migration "producer_stores")
+alter table public.producers add column bio text check (length(bio) <= 500);
+grant update (bio) on public.producers to authenticated;
+
+create function private.store_list() returns table(id uuid, name text, bio text)
+language sql stable security definer set search_path = '' as $$
+  select user_id, display_name, bio from public.producers where status = 'approved' order by display_name
+$$;
+create function public.store_list() returns table(id uuid, name text, bio text)
+language sql stable security invoker set search_path = '' as $$ select * from private.store_list() $$;
+grant usage on schema private to anon;
+revoke execute on function private.store_list(), public.store_list() from public;
+grant execute on function private.store_list(), public.store_list() to anon, authenticated;
+
+create function private.keep_sold_products() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if exists (select 1 from public.order_items i join public.orders o on o.id = i.order_id
+             where i.product_id = old.id and o.status = 'paid') then
+    raise exception 'This product has been sold, so it cannot be deleted.';
+  end if;
+  return old;
+end $$;
+create trigger products_keep_sold before delete on public.products
+  for each row execute function private.keep_sold_products();
