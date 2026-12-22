@@ -22,3 +22,6 @@ h1,h2,h3,h1 *,h2 *,h3 *,.logo,.logo *,.brand,.brand *,.mp-brand,.mp-brand *{colo
 /* Keeps text readable over bright footage without dimming the video */
 h1,h2,h3,p,.eyebrow,.textLink,.heroMeta,.logo,.brand,.mp-brand{text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.85)!important}
 .heroLead,.innerHero p,.producerText,.mp-hero p{color:#f5f1fa!important}
+
+/* Stop decorative effects making pages wider than a phone screen */
+html,body{overflow-x:clip!important}
