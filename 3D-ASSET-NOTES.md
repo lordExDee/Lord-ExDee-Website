@@ -1,8 +1,15 @@
-# 3D asset notes
+# Asset notes
 
-The immersive studio scene loads selected GLB assets from Tevy's public CC0 model library. These models are dedicated to the public domain under CC0 1.0 and may be used, modified, and distributed commercially without attribution.
+> **Theme update:** the former Three.js scene (`future-studio-webgl.js`) is no longer
+> loaded by any page. It was replaced by the cinematic video background layer and
+> video background defined in `video-bg.css` + `video-bg.js`. The legacy
+> file remains in the repo only for reference and can be deleted safely.
 
-Models currently referenced by `future-studio-webgl.js`:
+## Legacy Three.js assets (no longer referenced)
+
+The retired immersive studio scene loaded selected GLB assets from Tevy's public CC0 model library. These models are dedicated to the public domain under CC0 1.0 and may be used, modified, and distributed commercially without attribution.
+
+Models formerly referenced by `future-studio-webgl.js`:
 
 - Over-Ear Headphones — https://tevy.dev/models/over-ear-headphones
 - DJ Booth — https://tevy.dev/models/dj-booth

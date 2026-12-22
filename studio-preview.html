@@ -8,9 +8,9 @@ body{perspective:1400px;background:radial-gradient(ellipse at 50% -20%,#56217a 0
 body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 75%,#9b4dff20,transparent 24%),radial-gradient(circle at 80% 20%,#7c3aed20,transparent 26%);animation:lxStudioGlow 20s ease-in-out infinite alternate}
 @keyframes lxStudioGlow{to{transform:translate3d(2%,-2%,0) rotate(5deg);filter:hue-rotate(16deg)}}
 .wrap{position:relative;isolation:isolate}
-.top{position:relative;padding:18px 22px;border:1px solid #9d4dff33;border-radius:18px;background:linear-gradient(115deg,#171020dc,#0b0811df);box-shadow:0 18px 55px #0008,0 0 32px #8b35d51c;backdrop-filter:blur(18px)}
+.top{position:relative;padding:18px 22px;border:1px solid #9d4dff33;border-radius:18px;background:linear-gradient(115deg,#171020dc,#0b0811df);box-shadow:0 18px 55px #0008,0 0 32px #8b35d51c;}
 .top:after{content:"";width:120px;height:34px;position:absolute;right:24px;bottom:15px;opacity:.72;background:repeating-linear-gradient(90deg,transparent 0 5px,#b56cff 5px 7px,transparent 7px 11px);clip-path:polygon(0 60%,5% 60%,8% 15%,12% 90%,16% 35%,20% 72%,24% 0,28% 100%,32% 42%,36% 75%,40% 20%,44% 88%,48% 45%,52% 65%,56% 10%,60% 100%,64% 38%,68% 80%,72% 25%,76% 75%,80% 5%,84% 95%,88% 40%,92% 70%,96% 25%,100% 60%,100% 100%,0 100%)}
-.panel{background:linear-gradient(145deg,rgba(29,18,43,.88),rgba(12,8,18,.92));border:1px solid #b56cff35;border-radius:20px;box-shadow:0 22px 65px #0008,inset 0 1px #ffffff0b;backdrop-filter:blur(18px);transform:translateZ(0)}
+.panel{background:linear-gradient(145deg,rgba(29,18,43,.88),rgba(12,8,18,.92));border:1px solid #b56cff35;border-radius:20px;box-shadow:0 22px 65px #0008,inset 0 1px #ffffff0b;transform:translateZ(0)}
 .grid{perspective:1200px}
 .grid>.panel:first-child{box-shadow:12px 20px 55px #0007,inset 0 1px #ffffff0b}
 .grid>main.panel{box-shadow:0 24px 70px #0009,inset 0 1px #ffffff0b}
@@ -26,7 +26,7 @@ input,textarea,select{background:rgba(8,5,13,.78);border-color:#9d4dff44;box-sha
 .brand{font-size:18px;text-shadow:0 0 24px #9d4dff66}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style><link rel="stylesheet" href="future-studio.css">
-</head><body><div class="wrap">
+<link rel="stylesheet" href="video-bg.css"></head><body><div class="wrap">
 <header class="top"><div><div class="brand">♛ LORD EXDEE</div><div class="tag">STUDIO CONTROL CENTRE</div></div><a href="mixing.html">Back to Mixing & Mastering ↗</a></header><div id="sandboxBanner" class="notice hidden"><strong>SANDBOX TEST MODE</strong> — PayPal test money only. This creates a clearly labelled test order, not a real customer payment.</div>
 <section id="auth" class="panel auth"><div class="eyebrow">Your sound. Your studio.</div><h1>Welcome to<br><span style="color:#c28aff">Lord ExDee Studio</span></h1><p class="muted">Create an account or sign in to order your mix and master and track your project.</p>
 <div class="switch"><button id="loginTab" type="button">Log in</button><button class="secondary" id="signupTab" type="button">Create account</button></div>
@@ -83,5 +83,6 @@ async function updateStatus(id,status){let {error}=await sb.from('studio_orders'
 async function download(path){let {data,error}=await sb.storage.from('studio-audio').createSignedUrl(path,300);if(error){msg('globalMessage',error.message,true);return}window.open(data.signedUrl,'_blank','noopener')}
 sb.auth.onAuthStateChange(async(event,session)=>{if(session?.user&&!user){user=session.user;try{await enter()}catch(e){msg('globalMessage',e.message,true)}}else if(!session&&event==='SIGNED_OUT'){hide('app');show('auth')}});
 let {data:{session}}=await sb.auth.getSession();if(session?.user){user=session.user;try{await enter()}catch(e){msg('globalMessage',e.message,true)}}await paypalReturn();
-</script><script defer src="theme-customizer.js"></script><script defer src="future-studio.js"></script><script defer src="future-studio-webgl.js"></script>
+</script><script defer src="theme-customizer.js"></script><script defer src="future-studio.js"></script>
+<script defer src="video-bg.js"></script>
 </body></html>
