@@ -1,0 +1,21 @@
+/* Sharp video background, see-through panels, purple titles.
+   Loaded last so these rules win. */
+html{background:#08060d!important}
+body{background:transparent!important}
+#bgVideo{position:fixed!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0!important;pointer-events:none;opacity:1!important;filter:none!important}
+
+/* No blur anywhere */
+*,*::before,*::after{}
+.lx-reveal,.lx-reveal.lx-in-view{filter:none!important}
+
+/* Let the video show through */
+.heroHome,.producerSection,.mp-hero,.innerHero,.homeSection,.introStrip,.kitsContainer,.beatsContainer,.mixingContainer,.shopContainer,.siteFooter{background:transparent!important}
+.navBar,.mp-nav{background:rgba(8,6,13,.55)!important}
+.featureCard,.beatCard,.kitCard,.mixCard,.shopItem,.academyCard,.card,.panel,.dashboard-card,.mp-card,.mp-panel,.productCard,.modal,.form-card{background:rgba(10,7,16,.55)!important}
+
+/* Purple titles */
+h1,h2,h3,h1 *,h2 *,h3 *,.logo,.logo *,.brand,.brand *,.mp-brand,.mp-brand *{color:#b366ff!important;-webkit-text-fill-color:#b366ff!important}
+
+/* Keeps text readable over bright footage without dimming the video */
+h1,h2,h3,p,.eyebrow,.textLink,.heroMeta,.logo,.brand,.mp-brand{text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.85)!important}
+.heroLead,.innerHero p,.producerText,.mp-hero p{color:#f5f1fa!important}
