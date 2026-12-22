@@ -7,7 +7,6 @@ const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 /* Page -> footage. The first URL that loads wins; later ones are fallbacks.
    To use your own clip: 'page.html': ['assets/video/x.mp4', ...V(id)]. */
 const V = (id, ext = 'mp4') => [
-  `https://assets.mixkit.co/videos/${id}/${id}-1080.${ext}`,
   `https://assets.mixkit.co/videos/${id}/${id}-720.${ext}`,
   `https://assets.mixkit.co/videos/${id}/${id}-360.${ext}`
 ];
@@ -41,6 +40,8 @@ video.playsInline = true;
 video.setAttribute('playsinline', '');
 video.setAttribute('aria-hidden', 'true');
 video.preload = 'auto';
+/* The still image behind (see video-bg.css) shows at once; fade the clip in over it. */
+video.addEventListener(reduced ? 'loadeddata' : 'playing', () => video.classList.add('ready'), { once: true });
 let i = 0;
 video.addEventListener('error', () => { if (i < urls.length - 1) video.src = urls[++i]; });
 video.src = urls[0];

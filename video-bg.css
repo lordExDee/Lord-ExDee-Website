@@ -2,7 +2,10 @@
    Loaded last so these rules win. */
 html{background:#08060d!important}
 body{background:transparent!important}
-#bgVideo{position:fixed!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0!important;pointer-events:none;opacity:1!important;filter:none!important}
+#bgVideo{position:fixed!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0!important;pointer-events:none;opacity:0;transition:opacity .4s ease;filter:none!important}
+#bgVideo.ready{opacity:1}
+/* shown immediately, before the video has downloaded */
+html::before{content:"";position:fixed;inset:0;z-index:-2;background:url(images/video-poster.jpg) center/cover no-repeat;pointer-events:none}
 
 /* No blur anywhere */
 *,*::before,*::after{}

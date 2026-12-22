@@ -23,7 +23,7 @@ button:hover:not(:disabled),.btn:hover,.btn2:hover,.buyBtn:hover,.mp-cta:hover{t
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 </style><link rel="stylesheet" href="future-studio.css">
-<link rel="stylesheet" href="video-bg.css"></head><body>
+<link rel="preconnect" href="https://assets.mixkit.co"><link rel="preload" as="image" href="images/video-poster.jpg"><link rel="stylesheet" href="video-bg.css"></head><body><script src="video-bg.js"></script>
 <section id="auth" class="auth glass"><div class="brand"><span class="crown">♛</span>LORD EXDEE</div><div class="tag">SECURE CREATOR SIGN IN</div><h1 style="font:700 32px 'Space Grotesk'">Studio access</h1><p class="muted">Sign in with the account registered as a Lord ExDee Studio administrator.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="btn" id="loginBtn" type="submit">Sign in securely</button></form><div id="authMessage" class="notice hidden" role="status"></div><p class="muted" style="font-size:11px">This page uses your existing Studio account. It does not create administrator accounts.</p></section>
 <div id="workspace" class="shell hidden">
 <aside class="glass"><div class="brand"><span class="crown">♛</span>LORD EXDEE</div><div class="tag">STUDIO CONTROL CENTRE</div><div class="nav"><div class="navLabel">WORKSPACE</div><button class="active" data-page="overview">◈ &nbsp; Overview</button><button data-page="library">▤ &nbsp; Product library</button><button data-page="upload">＋ &nbsp; Upload product</button><button data-page="store">⌂ &nbsp; Storefront</button><div class="navLabel">MANAGEMENT</div><button data-page="settings">⚙ &nbsp; Settings</button></div><div class="sideFoot">LORD EXDEE STUDIO<br>HARD SOUND. DISTINCT IDENTITY.<br><span style="color:#c28aff">CONNECTED ADMIN WORKSPACE</span><br><button class="btn secondary" id="logoutBtn" style="margin-top:12px">Sign out</button></div></aside>
@@ -65,5 +65,5 @@ sb.auth.onAuthStateChange((_event,session)=>{if(session&&$('auth').classList.con
 try{const {data}=await sb.auth.getSession();if(data.session)await enterWorkspace(data.session);}catch(err){notice('authMessage',err.message||'Could not restore your session.','error');}
 const bars=$('bars');for(let i=0;i<64;i++){const el=document.createElement('i');el.style.setProperty('--h',(18+Math.round(Math.abs(Math.sin(i*2.1)*70)))+'%');el.style.setProperty('--d',(i%13)*-.08+'s');bars.append(el);}let playing=true;$('toggle').onclick=()=>{playing=!playing;bars.querySelectorAll('i').forEach(x=>x.style.animationPlayState=playing?'running':'paused');$('toggle').textContent=playing?'Ⅱ':'▶';$('toggle').setAttribute('aria-label',playing?'Pause visualizer':'Play visualizer');};
 </script><script defer src="future-studio.js"></script>
-<script defer src="video-bg.js"></script>
+
 </body></html>
