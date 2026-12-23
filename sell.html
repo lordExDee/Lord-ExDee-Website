@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Producers: sign up and submit beats, drum kits and presets to Lord ExDee Studio."><meta name="theme-color" content="#09060f"><title>Sell Your Beats — Lord ExDee Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="marketplace-pages.css"><link rel="stylesheet" href="future-studio.css">
+<link rel="preconnect" href="https://assets.mixkit.co"><link rel="preload" as="image" href="images/video-poster.jpg"><link rel="stylesheet" href="video-bg.css"></head><body><script src="video-bg.js"></script><header class="mp-nav"><div class="mp-shell mp-navin"><a class="mp-brand" href="index.html"><span>♛</span>LORD EXDEE STUDIO</a><nav class="mp-links"><a href="index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="beats.html">Beats</a><a href="drumkits.html">Drum Kits</a><a href="presets.html">Presets</a><a href="tutorials.html">Academy</a><a href="mixing.html">Services</a><a href="producers.html">Creators</a><a href="pricing.html">Pricing</a><a href="login.html">Account</a></nav></div></header><section class="mp-hero"><div class="mp-shell"><div class="mp-eyebrow">FOR PRODUCERS</div><h1>SELL YOUR <em>SOUND.</em></h1><p>Create a producer account and upload beats, drum kits and presets. Every producer and every product is approved by Lord ExDee before it appears in the store. Buyers pay your own PayPal account directly.</p></div></section>
+<main class="mp-shell mp-section sell">
+<p id="msg" class="mp-panel" role="status" hidden></p>
+<section id="auth" class="mp-panel" hidden><h3>Sign in or create an account</h3><form id="authForm"><label>Email<input id="email" type="email" autocomplete="email" required></label><label>Password (at least 8 characters)<input id="password" type="password" autocomplete="current-password" minlength="8" required></label><div class="row"><button class="mp-cta" value="in">Sign in</button><button class="mp-cta mp-ghost" value="up">Create account</button></div></form></section>
+<section id="apply" class="mp-panel" hidden><h3>Apply to sell</h3><form id="applyForm"><label>Producer name (shown in the store)<input id="pname" required minlength="2" maxlength="60"></label><label>PayPal email — buyers pay this account directly<input id="payout" type="email" maxlength="200" required></label><button class="mp-cta">Send application</button></form></section>
+<section id="studio" hidden><div class="mp-panel"><h3>Your store</h3><p><a class="mp-cta" id="storeLink" href="store.html">View your store ↗</a></p><form id="profile"><label>Store name<input id="sname" required minlength="2" maxlength="60"></label><label>About you<textarea id="bio" maxlength="500" rows="3"></textarea></label><label>PayPal email — buyers pay this account directly<input id="spay" type="email" required maxlength="200"></label><button class="mp-cta">Save store</button></form></div><div class="mp-panel"><h3>Upload a product</h3><form id="upForm">
+<label>Name<input id="title" required maxlength="90"></label>
+<label>Category<select id="category"><option value="beat">Beat</option><option value="drumkit">Drum kit / sample pack</option><option value="preset">Preset</option></select></label>
+<label>Style<input id="style" maxlength="60" placeholder="Trap, Amapiano, Drill…"></label>
+<label>BPM<input id="bpm" type="number" min="1" max="400"></label>
+<label>Key<input id="mkey" maxlength="20"></label>
+<label>Description<textarea id="desc" maxlength="2000" rows="3"></textarea></label>
+<label>Price in USD<input id="price" type="number" min="0" step="0.01" required></label>
+<label>Cover art (JPG, PNG, WebP; up to 30 MB)<input id="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Public preview (MP3 or WAV; up to 30 MB)<input id="preview" type="file" accept="audio/mpeg,audio/wav,audio/x-wav" required></label>
+<label>Full file buyers will receive (MP3, WAV or ZIP; up to 50 MB; kept private)<input id="master" type="file" accept=".mp3,.wav,.zip" required></label>
+<label class="row"><input type="checkbox" required> I made this or own the rights to sell it.</label>
+<button class="mp-cta" id="upBtn">Send for approval</button></form></div>
+<div class="mp-panel"><h3>My products</h3><div id="mine"></div></div></section>
+<p class="row"><button class="mp-cta mp-ghost" id="out" hidden>Sign out</button></p>
+</main>
+<style>.sell{max-width:720px}.sell .mp-panel{margin-bottom:20px}.sell label{display:block;margin:14px 0}.sell input:not([type=checkbox]),.sell select,.sell textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;font:inherit;color:#fff;background:#0c0912;border:1px solid #9d4dff66;border-radius:10px}.sell .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sell button{cursor:pointer}.sell [hidden]{display:none!important}</style>
+<script type="module" src="sell.js"></script>
+<footer class="mp-footer"><div class="mp-shell mp-footin"><strong>♛ LORD EXDEE STUDIO</strong><span>CREATE. SELL. CONNECT. EARN.</span><a href="marketplace.html">Marketplace ↗</a></div></footer><script defer src="theme-customizer.js"></script><script defer src="future-studio.js"></script>
+
+</body></html>
